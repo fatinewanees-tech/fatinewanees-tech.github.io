@@ -3,6 +3,7 @@ window.PROJECTS = [
   {
     title: "Portfolio Risk Dashboard",
     category: "Finance tech",
+    featured: true,
     tagline: "Bank-style market risk analytics for any stock portfolio",
     image: "assets/var-dashboard.png",
     description:
@@ -19,6 +20,7 @@ window.PROJECTS = [
   {
     title: "Login Threat Detector",
     category: "Cybersecurity",
+    featured: true,
     tagline: "Finds brute force and account takeover in server login logs",
     image: "assets/threat-detector.png",
     description:
@@ -31,5 +33,38 @@ window.PROJECTS = [
     tags: ["Python", "Log analysis", "MITRE ATT&CK", "pytest", "GitHub Actions"],
     repo: "https://github.com/fatinewanees-tech/login-threat-detector",
     demo: "",
+  },
+  {
+    title: "Password Strength Checker",
+    category: "Side projects",
+    tagline: "Crack-time estimates, pattern detection and a private breach check",
+    image: "assets/password.png",
+    description: "Estimates entropy, catches common passwords, leetspeak, keyboard walks and years, and checks Have I Been Pwned using k-anonymity so the password never leaves the browser.",
+    highlights: [],
+    tags: ["JavaScript", "Web Crypto", "k-anonymity"],
+    repo: "https://github.com/fatinewanees-tech/password-strength-checker",
+    demo: "apps/password/",
+  },
+  {
+    title: "Student Budget Tracker",
+    category: "Side projects",
+    tagline: "Monthly budgets, category limits and a spending chart",
+    image: "assets/budget.png",
+    description: "Log income and expenses, set a limit per category, watch the bars turn red when you overspend, and export to CSV. The chart is drawn with the canvas API, without a library.",
+    highlights: [],
+    tags: ["JavaScript", "Canvas", "localStorage"],
+    repo: "https://github.com/fatinewanees-tech/student-budget-tracker",
+    demo: "apps/budget/",
+  },
+  {
+    title: "Calendar",
+    category: "Side projects",
+    tagline: "Editable month calendar with recurring events",
+    image: "assets/calendar.png",
+    description: "Add, edit and drag events between days, set weekly, monthly or yearly repeats, search, and export to .ics for Google Calendar or Outlook.",
+    highlights: [],
+    tags: ["JavaScript", "Drag and drop", "iCalendar"],
+    repo: "https://github.com/fatinewanees-tech/calendar",
+    demo: "apps/calendar/",
   },
 ];

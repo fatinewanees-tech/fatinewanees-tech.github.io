@@ -1,55 +1,76 @@
 (function () {
   const KEY = "site-settings";
-  const DEFAULTS = { accent: "#1d4e89", mode: "light", font: "system", bg: "plain", track: "lofi", volume: 0.4, music: false };
-  const SWATCHES = { Navy: "#1d4e89", Teal: "#0f766e", Emerald: "#15803d", Crimson: "#b91c1c", Purple: "#6d28d9", Amber: "#b45309", Slate: "#334155" };
+  const DEFAULTS = { accent: "#22d3ee", mode: "dark", font: "space", bg: "grid", track: "lofi", volume: 0.4, music: false };
+  const SWATCHES = { Cyan: "#22d3ee", Lime: "#a3e635", Violet: "#a78bfa", Amber: "#fbbf24", Rose: "#fb7185", Blue: "#60a5fa", Mint: "#34d399" };
   const FONTS = {
-    system: { label: "System", css: 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif' },
-    inter: { label: "Inter", css: '"Inter",sans-serif', g: "Inter:wght@400;600;700" },
-    poppins: { label: "Poppins", css: '"Poppins",sans-serif', g: "Poppins:wght@400;600;700" },
-    merriweather: { label: "Merriweather (serif)", css: '"Merriweather",Georgia,serif', g: "Merriweather:wght@400;700" },
-    playfair: { label: "Playfair Display (serif)", css: '"Playfair Display",Georgia,serif', g: "Playfair+Display:wght@400;600;700" },
-    mono: { label: "JetBrains Mono", css: '"JetBrains Mono",ui-monospace,monospace', g: "JetBrains+Mono:wght@400;600;700" },
+    space: { label: "Space Grotesk", css: '"Space Grotesk",system-ui,sans-serif', g: "Space+Grotesk:wght@400;500;700" },
+    inter: { label: "Inter", css: '"Inter",system-ui,sans-serif', g: "Inter:wght@400;500;700" },
+    mono: { label: "JetBrains Mono", css: '"JetBrains Mono",ui-monospace,monospace', g: "" },
+    plex: { label: "IBM Plex Sans", css: '"IBM Plex Sans",system-ui,sans-serif', g: "IBM+Plex+Sans:wght@400;500;700" },
+    sora: { label: "Sora", css: '"Sora",system-ui,sans-serif', g: "Sora:wght@400;500;700" },
+    serif: { label: "Fraunces (serif)", css: '"Fraunces",Georgia,serif', g: "Fraunces:wght@400;500;700" },
+    system: { label: "System", css: 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', g: "" },
   };
 
   let s;
   try { s = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { s = { ...DEFAULTS }; }
+  if (!FONTS[s.font]) s.font = DEFAULTS.font;
   const save = () => localStorage.setItem(KEY, JSON.stringify(s));
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
+  const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---------- Projects ----------
-  const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const cats = ["All", ...new Set(PROJECTS.map(p => p.category).filter(Boolean))];
-  let filter = "All";
-  function renderProjects() {
-    $("filters").innerHTML = cats.length > 2
-      ? cats.map(c => `<button class="${c === filter ? "on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("") : "";
-    $("project-list").innerHTML = PROJECTS.filter(p => filter === "All" || p.category === filter).map(p => `
-      <article class="card">
-        ${p.image ? `<a href="${esc(p.repo)}"><img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy"></a>` : ""}
-        <div class="body">
-          ${p.category ? `<span class="category">${esc(p.category)}</span>` : ""}
-          <h3>${esc(p.title)}</h3>
-          <p class="tagline">${esc(p.tagline)}</p>
-          <p>${esc(p.description)}</p>
-          <ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
-          <p class="chips">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</p>
-          <p class="actions">
-            <a class="btn" href="${esc(p.repo)}">View code</a>
-            ${p.demo ? `<a class="btn ghost" href="${esc(p.demo)}">Live demo</a>` : ""}
-          </p>
-        </div>
-      </article>`).join("");
-  }
-  $("filters").addEventListener("click", e => { if (e.target.dataset.c) { filter = e.target.dataset.c; renderProjects(); } });
-  renderProjects();
+  const host = url => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const links = p => `<div class="links"><a href="${esc(p.repo)}">source ↗</a>${p.demo ? `<a href="${esc(p.demo)}">live demo ↗</a>` : ""}</div>`;
+  $("featured").innerHTML = PROJECTS.filter(p => p.featured).map(p => `
+    <article class="feature reveal">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><em>${esc(host(p.repo).split("/").pop())}</em></div>
+        <img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy"></div>
+      <div class="info">
+        <span class="kicker">${esc(p.category)}</span>
+        <h3>${esc(p.title)}</h3>
+        <p class="tagline">${esc(p.tagline)}</p>
+        <p class="desc">${esc(p.description)}</p>
+        <ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+        <p class="chips">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</p>
+        ${links(p)}
+      </div>
+    </article>`).join("");
+  $("side-list").innerHTML = PROJECTS.filter(p => !p.featured).map(p => `
+    <article class="mini reveal">
+      <a href="${esc(p.demo || p.repo)}"><img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy"></a>
+      <div class="in">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.tagline)}</p>
+        <p class="chips">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</p>
+        ${links(p)}
+      </div>
+    </article>`).join("");
+
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.12 }) : null;
+  document.querySelectorAll(".reveal, .label, .about").forEach(el => { el.classList.add("reveal"); io ? io.observe(el) : el.classList.add("in"); });
+
+  // ---------- Typed prompt ----------
+  const lines = ["whoami", "cat interests.txt  # cloud, security, finance", "ls ./projects", "echo \"open to summer 2027 internships\""];
+  let li = 0, ci = 0, del = false;
+  (function type() {
+    const t = lines[li];
+    $("typed").textContent = t.slice(0, ci);
+    if (!del && ci < t.length) { ci++; return setTimeout(type, 55 + Math.random() * 50); }
+    if (!del) { del = true; return setTimeout(type, 1800); }
+    if (ci > 0) { ci--; return setTimeout(type, 22); }
+    del = false; li = (li + 1) % lines.length; setTimeout(type, 300);
+  })();
 
   // ---------- Settings ----------
   function apply() {
     root.style.setProperty("--accent", s.accent);
     root.dataset.mode = s.mode;
     root.dataset.bg = s.bg;
-    const f = FONTS[s.font] || FONTS.system;
+    const f = FONTS[s.font];
     $("font-link").href = f.g ? `https://fonts.googleapis.com/css2?family=${f.g}&display=swap` : "";
     root.style.setProperty("--font", f.css);
     document.querySelectorAll("#swatches button").forEach(b => b.classList.toggle("on", b.dataset.v.toLowerCase() === s.accent.toLowerCase()));
@@ -57,7 +78,7 @@
     $("accent-custom").value = s.accent;
     $("font").value = s.font; $("bg").value = s.bg; $("track").value = s.track; $("volume").value = s.volume;
     const on = SiteMusic.playing;
-    $("music-toggle").textContent = on ? "Pause" : "Play";
+    $("music-toggle").textContent = on ? "pause" : "play";
     $("music-btn").classList.toggle("playing", on);
     $("music-btn").setAttribute("aria-label", on ? "Pause background music" : "Play background music");
   }
@@ -78,24 +99,21 @@
   $("track").addEventListener("change", e => { SiteMusic.setTrack(e.target.value); set("track", e.target.value); });
   $("volume").addEventListener("input", e => { SiteMusic.setVolume(+e.target.value); set("volume", +e.target.value); });
 
-  function toggleMusic() {
-    SiteMusic.playing ? SiteMusic.stop() : SiteMusic.play();
-    set("music", SiteMusic.playing);
-  }
+  function toggleMusic() { SiteMusic.playing ? SiteMusic.stop() : SiteMusic.play(); set("music", SiteMusic.playing); }
   $("music-toggle").addEventListener("click", toggleMusic);
   $("music-btn").addEventListener("click", toggleMusic);
 
-  $("settings-btn").addEventListener("click", () => {
-    const p = $("settings"); p.hidden = !p.hidden;
-    $("settings-btn").setAttribute("aria-expanded", String(!p.hidden));
+  const panel = $("settings");
+  const showPanel = open => { panel.hidden = !open; $("settings-btn").setAttribute("aria-expanded", String(open)); };
+  $("settings-btn").addEventListener("click", () => showPanel(panel.hidden));
+  $("open-settings").addEventListener("click", e => { e.preventDefault(); showPanel(true); });
+  $("close-settings").addEventListener("click", () => showPanel(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") showPanel(false); });
+  $("reset").addEventListener("click", () => {
+    SiteMusic.stop(); s = { ...DEFAULTS }; save(); SiteMusic.setTrack(s.track); SiteMusic.setVolume(s.volume); apply();
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") $("settings").hidden = true; });
-  $("reset").addEventListener("click", () => { SiteMusic.stop(); s = { ...DEFAULTS }; save(); SiteMusic.setTrack(s.track); SiteMusic.setVolume(s.volume); apply(); });
 
-  // Browsers block audio until the visitor interacts, so a saved "music on" resumes on the first click anywhere.
-  if (s.music) {
-    const resume = () => { if (!SiteMusic.playing && s.music) { SiteMusic.play(); apply(); } };
-    document.addEventListener("pointerdown", resume, { once: true });
-  }
+  // Browsers block audio until the visitor interacts, so a saved "music on" resumes on the first click.
+  if (s.music) document.addEventListener("pointerdown", () => { if (!SiteMusic.playing && s.music) { SiteMusic.play(); apply(); } }, { once: true });
   apply();
 })();

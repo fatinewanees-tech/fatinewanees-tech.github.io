@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Strength Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1><span class="lock">🔒</span> Password Strength Checker</h1>
+    <p class="sub">Checks run in your browser. Your password is never sent anywhere.</p>
+
+    <div class="field">
+      <input id="pw" type="password" placeholder="Type a password" autocomplete="off" spellcheck="false" autofocus>
+      <button id="show" class="icon" aria-label="Show password">show</button>
+    </div>
+
+    <div class="meter"><div id="bar"></div></div>
+    <div class="verdict"><strong id="label">Start typing</strong><span id="entropy"></span></div>
+
+    <section class="grid">
+      <div class="box">
+        <h2>Time to crack</h2>
+        <table id="times"></table>
+      </div>
+      <div class="box">
+        <h2>What we found</h2>
+        <ul id="findings" class="findings"><li class="muted">Nothing yet.</li></ul>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Has it been leaked?</h2>
+      <p class="muted small">Checks the <a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener">Have I Been Pwned</a> database of breached passwords using k-anonymity: only the first 5 characters of the password's SHA-1 hash leave your browser, never the password.</p>
+      <button id="pwned">Check breaches</button>
+      <span id="pwned-result"></span>
+    </section>
+
+    <section class="box">
+      <h2>Generate a strong passphrase</h2>
+      <div class="gen">
+        <code id="phrase"></code>
+        <button id="copy" class="ghost">Copy</button>
+        <button id="regen">New</button>
+      </div>
+      <label class="small">Words: <input id="words" type="range" min="3" max="8" value="5"> <span id="words-n">5</span></label>
+    </section>
+  </main>
+  <script src="wordlists.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <button id="prev" aria-label="Previous month">‹</button>
+      <h1 id="title"></h1>
+      <button id="next" aria-label="Next month">›</button>
+      <button id="today" class="ghost">Today</button>
+    </div>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search events">
+      <button id="export-ics" class="ghost" title="Download for Google Calendar / Outlook">Export .ics</button>
+      <button id="backup" class="ghost">Backup</button>
+      <label class="ghost file">Restore<input id="restore" type="file" accept=".json" hidden></label>
+      <button id="theme" class="ghost" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </header>
+
+  <div class="weekdays" id="weekdays"></div>
+  <main id="grid" class="grid"></main>
+  <p class="hint">Click a day to add an event. Drag an event to move it. Everything is saved in your browser.</p>
+
+  <dialog id="dlg">
+    <form method="dialog" id="form">
+      <h2 id="dlg-title">New event</h2>
+      <label>Title <input id="f-title" required maxlength="80" autocomplete="off"></label>
+      <div class="row">
+        <label>Date <input id="f-date" type="date" required></label>
+        <label>Time <input id="f-time" type="time"></label>
+      </div>
+      <label>Repeat
+        <select id="f-repeat">
+          <option value="none">Does not repeat</option>
+          <option value="weekly">Every week</option>
+          <option value="monthly">Every month</option>
+          <option value="yearly">Every year</option>
+        </select>
+      </label>
+      <label>Color</label>
+      <div class="colors" id="f-colors"></div>
+      <label>Notes <textarea id="f-notes" rows="3" maxlength="500"></textarea></label>
+      <div class="actions">
+        <button type="button" id="delete" class="danger">Delete</button>
+        <span></span>
+        <button type="button" id="cancel" class="ghost">Cancel</button>
+        <button type="submit" id="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

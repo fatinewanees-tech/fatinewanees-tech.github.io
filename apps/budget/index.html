@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Budget Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Student Budget Tracker</h1>
+    <div class="month">
+      <button id="prev" aria-label="Previous month">‹</button>
+      <strong id="month-label"></strong>
+      <button id="next" aria-label="Next month">›</button>
+    </div>
+  </header>
+
+  <section class="cards">
+    <div class="card"><span>Income</span><b id="income" class="pos"></b></div>
+    <div class="card"><span>Spent</span><b id="spent" class="neg"></b></div>
+    <div class="card"><span>Left over</span><b id="left"></b></div>
+    <div class="card"><span>Savings rate</span><b id="rate"></b></div>
+  </section>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>Add a transaction</h2>
+      <form id="form">
+        <div class="seg">
+          <label><input type="radio" name="kind" value="expense" checked> Expense</label>
+          <label><input type="radio" name="kind" value="income"> Income</label>
+        </div>
+        <input id="desc" placeholder="What was it? (e.g. Groceries)" required maxlength="60">
+        <div class="row">
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount ($)" required>
+          <input id="date" type="date" required>
+        </div>
+        <select id="category"></select>
+        <button type="submit">Add</button>
+      </form>
+
+      <h2>Spending by category</h2>
+      <canvas id="chart" width="300" height="300" aria-label="Spending by category chart"></canvas>
+      <ul id="legend" class="legend"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Monthly budgets <small>(click a limit to change it)</small></h2>
+      <div id="budgets"></div>
+
+      <h2>Transactions <button id="csv" class="ghost small">Export CSV</button></h2>
+      <table>
+        <thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="r">Amount</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="muted">No transactions this month yet.</p>
+    </section>
+  </div>
+  <footer class="muted">Data stays in your browser (localStorage). Nothing is sent anywhere.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
