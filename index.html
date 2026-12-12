@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wanees Fatine | Projects</title>
+  <meta name="description" content="Projects by Wanees Fatine: cloud, cybersecurity and finance technology.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Finance &amp; Business Technology · Computer Science minor · University of Ottawa</p>
+      <h1>Wanees Fatine</h1>
+      <p class="lead">I build tools where cloud, security and finance meet. Cloud business strategy co-op at a Big Five bank, incoming cybersecurity program intern, and VP Data Services at ACE uOttawa.</p>
+      <nav class="links">
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/fatinewanees-tech">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="projects">
+      <h2>Projects</h2>
+      <div id="project-list"></div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <ul class="timeline">
+        <li><span class="when">Jan–Apr 2027</span><strong>Cybersecurity Program Intern</strong>, BMO, Toronto</li>
+        <li><span class="when">Aug–Dec 2026</span><strong>Cloud Business Strategy Analyst Co-op</strong>, BMO, Toronto. Built AI and cloud cost forecasting models and a business case against a multi-year cloud budget.</li>
+        <li><span class="when">Clubs</span><strong>VP Data Services</strong>, ACE uOttawa · <strong>Director of Finance</strong>, Enactus</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <p class="chips"><span>Python</span><span>Java</span><span>SQL &amp; databases</span><span>Power BI</span><span>Excel modelling</span><span>Cloud cost forecasting</span><span>Risk analytics</span></p>
+      <p class="muted">English and French (fluent), Spanish (intermediate).</p>
+    </section>
+  </main>
+
+  <footer class="wrap muted">Built with plain HTML and CSS, hosted on GitHub Pages.</footer>
+
+  <script src="projects.js"></script>
+  <script>
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    document.getElementById("project-list").innerHTML = window.PROJECTS.map(p => `
+      <article class="card">
+        ${p.image ? `<a href="${esc(p.repo)}"><img src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy"></a>` : ""}
+        <div class="body">
+          <h3>${esc(p.title)}</h3>
+          <p class="tagline">${esc(p.tagline)}</p>
+          <p>${esc(p.description)}</p>
+          <ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+          <p class="chips">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</p>
+          <p class="actions">
+            <a class="btn" href="${esc(p.repo)}">View code</a>
+            ${p.demo ? `<a class="btn ghost" href="${esc(p.demo)}">Live demo</a>` : ""}
+          </p>
+        </div>
+      </article>`).join("");
+  </script>
+</body>
+</html>
