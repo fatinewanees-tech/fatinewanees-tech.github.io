@@ -1,20 +1,20 @@
 // To add a project, copy one object below and fill it in. The page builds itself from this list.
 window.PROJECTS = [
   {
-    title: "Portfolio Risk Dashboard",
-    category: "Finance tech",
+    title: "Cloud Misconfiguration Scanner",
+    category: "Cloud security",
     featured: true,
-    tagline: "Bank-style market risk analytics for any stock portfolio",
-    image: "assets/var-dashboard.png",
+    tagline: "Catches risky AWS settings in Terraform before they ship",
+    image: "assets/misconfig-scanner.png",
     description:
-      "Interactive web app that measures a portfolio's downside risk three ways (historical, parametric and Monte Carlo Value at Risk), plus Expected Shortfall, scenario stress tests for 2008, COVID and the 2022 rate shock, and a rolling VaR backtest validated with the Kupiec test, the same idea regulators use to judge banks' risk models.",
+      "Python tool that reads AWS Terraform code and flags the mistakes behind most cloud breaches: public S3 buckets, SSH open to the internet, unencrypted databases, admin-everything IAM policies and secrets committed to Git. Every finding comes with a fix and its CIS AWS Foundations control, plus a 0-100 security score and an HTML report.",
     highlights: [
-      "20,000-path Monte Carlo simulation on correlated asset returns",
-      "Backtest with no look-ahead bias and a statistical pass/fail verdict",
-      "Live market data with an offline fallback, 12 unit tests and CI",
+      "15 rules across S3, security groups, EC2, RDS, IAM, CloudTrail and KMS",
+      "Flags 19 issues in a sample startup setup; the fixed version scores 100/100",
+      "Works as a CI gate (--fail-on high), tested on Python 3.10-3.14 on Linux and Windows",
     ],
-    tags: ["Python", "pandas", "NumPy", "SciPy", "Streamlit", "Plotly", "GitHub Actions"],
-    repo: "https://github.com/fatinewanees-tech/portfolio-risk-dashboard",
+    tags: ["Python", "Terraform", "AWS", "CIS Benchmark", "pytest", "GitHub Actions"],
+    repo: "https://github.com/fatinewanees-tech/cloud-misconfig-scanner",
     demo: "",
   },
   {
@@ -32,6 +32,23 @@ window.PROJECTS = [
     ],
     tags: ["Python", "Log analysis", "MITRE ATT&CK", "pytest", "GitHub Actions"],
     repo: "https://github.com/fatinewanees-tech/login-threat-detector",
+    demo: "",
+  },
+  {
+    title: "Portfolio Risk Dashboard",
+    category: "Finance tech",
+    featured: true,
+    tagline: "Bank-style market risk analytics for any stock portfolio",
+    image: "assets/var-dashboard.png",
+    description:
+      "Interactive web app that measures a portfolio's downside risk three ways (historical, parametric and Monte Carlo Value at Risk), plus Expected Shortfall, scenario stress tests for 2008, COVID and the 2022 rate shock, and a rolling VaR backtest validated with the Kupiec test, the same idea regulators use to judge banks' risk models.",
+    highlights: [
+      "20,000-path Monte Carlo simulation on correlated asset returns",
+      "Backtest with no look-ahead bias and a statistical pass/fail verdict",
+      "Live market data with an offline fallback, 12 unit tests and CI",
+    ],
+    tags: ["Python", "pandas", "NumPy", "SciPy", "Streamlit", "Plotly", "GitHub Actions"],
+    repo: "https://github.com/fatinewanees-tech/portfolio-risk-dashboard",
     demo: "",
   },
   {
